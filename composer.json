@@ -1,0 +1,44 @@
+{
+	"name": "beromir/kirby-mcp",
+	"description": "OAuth 2.1 Model Context Protocol (MCP) server plugin for Kirby 6",
+	"type": "kirby-plugin",
+	"license": "MIT",
+	"keywords": [
+		"kirby",
+		"kirby-plugin",
+		"mcp",
+		"oauth2",
+		"ai"
+	],
+	"require": {
+		"php": ">=8.3",
+		"ext-openssl": "*",
+		"ext-pdo_sqlite": "*",
+		"getkirby/cms": "^6.0",
+		"getkirby/composer-installer": "^1.2",
+		"lcobucci/jwt": "^5.5",
+		"league/oauth2-server": "^9.5",
+		"mcp/sdk": "^0.10",
+		"nyholm/psr7": "^1.8",
+		"nyholm/psr7-server": "^1.1",
+		"psr/clock": "^1.0",
+		"psr/http-message": "^2.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"Beromir\\Mcp\\": "src/"
+		}
+	},
+	"scripts": {
+		"test": "php tests/run.php"
+	},
+	"config": {
+		"allow-plugins": {
+			"getkirby/composer-installer": true,
+			"php-http/discovery": true
+		}
+	},
+	"extra": {
+		"installer-name": "mcp"
+	}
+}
