@@ -52,15 +52,21 @@ final class SqliteStore
 	public function transaction(callable $callback): mixed
 	{
 		$this->pdo->exec('BEGIN IMMEDIATE');
+		$committed = false;
 
 		try {
 			$result = $callback();
 			$this->pdo->exec('COMMIT');
+			$committed = true;
 
 			return $result;
 		} catch (Throwable $e) {
-			if ($this->pdo->inTransaction()) {
-				$this->pdo->exec('ROLLBACK');
+			// Track commit state directly: PDO::inTransaction() ignores raw EXEC BEGIN on PHP 8.3.
+			if (!$committed) {
+				try {
+					$this->pdo->exec('ROLLBACK');
+				} catch (Throwable) {
+				}
 			}
 
 			throw $e;
